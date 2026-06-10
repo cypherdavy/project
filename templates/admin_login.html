@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="{% static  'assets/css/style.css' %}" rel="stylesheet">
+
+    <link href="{% static  'style.css' %}" rel="stylesheet">
+    <link href="{% static  'assets/css/examples.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static  'assets/fontawesome/css/all.min.css' %}" />
+
+
+</head>
+<style>
+    nav {
+        background:rgb(255, 0, 0);
+        
+    }
+    .navbar-brand:hover
+    {
+        color:rgb(236, 233, 10);
+    }
+</style>
+
+<body class="container-fluid">
+    <div class="">
+        {% include 'home_header.html' %}
+        
+        <div class="card mb-12">
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <img src="../static/image/1.jpg" class="img-fluid" alt="">
+                </div>
+                <div class="col-sm-4">
+                    <div class="row p-3">
+                        <form action="" method="post">
+                            {% csrf_token %}
+                            <h2 style="color: rgb(255, 0, 0);" class="text-center pd-2" >Admin Login</h2>
+                            <label for="" class="form-label">User Name</label>
+                            <div class="col-sm-8  input-group mb-3  ">
+                                <span class="input-group-text"><i class="fa-solid fa-user-tie fa-lg"></i></span>
+                                <input type="text" class="form-control" name="uname">
+                            </div>
+                            <label class="form-label">Password</label>
+                            <div class="col-sm-8  input-group mb-3 ">
+                                <span class="input-group-text"><i class="fa-solid fa-lock fa-lg"></i></span>
+                                <input type="password" class="form-control " name="pass1">
+                            </div>
+                            <div class="col-sm-8 pb-2">
+                                <input type="submit" class="btn btn-success" value="Login">
+                                
+                            </div>
+                        </form>
+                        {% for msg in messages %}
+                        <div class="alert alert-success mt-2">
+                            {{msg}}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="col-sm-2"></div>
+            </div>
+        </div>
+
+    </div>
+    <div class="card-footer">
+    
+        
+    </div>
+</body>
+</html>
+{% include 'footer.html' %}

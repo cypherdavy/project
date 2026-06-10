@@ -1,0 +1,100 @@
+{% include 'admin_header.html' %}
+
+<form action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="card mb-12">
+        <strong>
+            <div class="card-header">FIR Registration</div>
+        </strong>
+        <div class="row p-3">
+            <div class="col-lg-6">
+                <div class="row ">
+                  
+
+                    <div class="col-lg-4 pb-2 ">Name</div>
+                    <div class="col-lg-8 pb-2">
+
+                        <input type="text" class="form-control" name="name" required>
+                    </div>
+                    <div class="col-lg-4 pb-2 ">Gender</div>
+                    <div class="col-lg-8 pb-2">
+                        <select name="gender" class="form-select" id="" required>
+                            <option>-Select-</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                          
+                        </select>
+                    </div>
+                    <div class="col-lg-4 pb-2 ">DOB</div>
+                    <div class="col-lg-8 pb-2">
+                        <input type="date" class="form-control " name="dob" required>
+                    </div>
+                    
+                    <div class="col-lg-4 pb-2 ">FIR Number</div>
+                    <div class="col-lg-8 pb-2">
+                        <input type="text" class="form-control " name="fno" required>
+                    </div>
+
+                    <div class="col-lg-4 pb-2 ">FIR Date</div>
+                    <div class="col-lg-8 pb-2">
+                        <input type="date" class="form-control " name="dof" required>
+                    </div>
+                    <div class="col-lg-4 pb-2 ">Address</div>
+                    <div class="col-lg-8 pb-2">
+                        <textarea name="addr" id="" cols="5" rows="3" class="form-control " required></textarea>
+                    </div>
+                    <div class="col-lg-4 pb-2 ">Contact No</div>
+                    <div class="col-lg-8 pb-2">
+                        <input type="text" class="form-control " name="cno" required>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="row ">
+                    <div class="col-lg-4 pb-2 ">FIR Details</div>
+                    <div class="col-lg-8 pb-2">
+                        <textarea name="details" id="" cols="5" rows="3" class="form-control " required></textarea>
+                    </div>
+
+                    <div class="col-lg-4 pb-2 ">Act Section</div>
+                    <div class="col-lg-8 pb-2">
+                        <input type="text" class="form-control " name="act">
+                    </div>
+                    <div class="col-lg-4 pb-2 ">Image</div>
+                    <div class="col-lg-8 pb-2">
+                        <input id="imageUpload" accept=".png, .jpg, .jpeg" type="file" class="form-control " required name="img">
+                        
+                    </div>
+                    
+                    <div class="col-lg-4 pb-2 "></div>
+                    <div class="col-lg-8 pb-2">
+                        <input type="submit" value="Register" class=" btn btn-success">
+                    </div>
+                    <div class="col-lg-4 pb-2 "></div>
+                    <div class="col-lg-8 pb-2">
+                        <img id="imagePreview" src="#" style="width:300px;height:300px;"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    {% for msg in messages %}
+    <div class="alert alert-success mt-2">
+        {{msg}}
+    </div>
+    {% endfor %}
+</form>
+{% include 'footer.html' %}
+
+<script>
+    document.getElementById("imagePreview").style.visibility = "hidden"
+    imageUpload.onchange = evt => {
+  const [file] = imageUpload.files
+  console.log(file)
+  if (file) {
+    imagePreview.src = URL.createObjectURL(file)
+    document.getElementById("imagePreview").style.visibility = "visible"
+  }
+}
+</script>

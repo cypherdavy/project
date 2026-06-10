@@ -1,0 +1,125 @@
+<head runat="server">
+    {% load static %}
+    <style>
+        li i {
+            color:#f4ec10;
+        }
+    </style>
+    <title></title>
+ 
+    <link rel="stylesheet" href="{% static  'assets/fontawesome/css/all.min.css' %}" />
+    
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta name="description" content="CoreUI - Open Source Bootstrap Admin Template">
+    <meta name="author" content="Łukasz Holeczek">
+    <meta name="keyword" content="Bootstrap,Admin,Template,Open,Source,jQuery,CSS,HTML,RWD,Dashboard">
+    
+   
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="assets/favicon/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <!-- Vendors styles-->
+    <link rel="stylesheet" href="{% static  'assets/vendors/simplebar/css/simplebar.css' %}">
+    <link rel="stylesheet" href="{% static  'assets/vendors/simplebar/css/simplebar.css' %}">
+    <!-- Main styles for this application-->
+    <link href="{% static  'assets/css/style.css' %}" rel="stylesheet">
+    <!-- We use those styles to show code examples, you should remove them in your application.-->
+    <link href="{% static  'style.css' %}" rel="stylesheet" />
+    <link href="{% static  'assets/css/examples.css' %}" rel="stylesheet">
+    <!-- Global site tag (gtag.js) - Google Analytics-->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-118965717-3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        // Shared ID
+        gtag('config', 'UA-118965717-3');
+        // Bootstrap ID
+        gtag('config', 'UA-118965717-5');
+    </script>
+    <script src="{% static 'assets/js/bootstrap.bundle.js' %}"></script>
+    <link href="assets/vendors/@coreui/chartjs/css/coreui-chartjs.css" rel="stylesheet">
+ 
+</head>
+<body>
+   
+    <div class="sidebar sidebar-dark sidebar-fixed" id="sidebar">
+      <div class="sidebar-brand d-none d-md-flex">
+       
+          <h3><i class="fa-solid fa-handcuffs fa-beat-fade fa-lg" style="color: #ff0e0e;"></i></h3>
+      </div>
+      <ul class="sidebar-nav" data-coreui="navigation" data-simplebar="">
+        
+        <h5><li class="nav-title">Admin</li> </h5>
+        <li class="nav-item"><a class="nav-link" href="/firSave">
+          <i class="fa-solid fa-handcuffs  fa-lg"></i></i>&nbsp; FIR Registration</a>
+
+          </li>
+          
+           <li class="nav-item"><a class="nav-link" href="/firView">
+            <i class="fa-solid fa-handcuffs  fa-lg" ></i></i>&nbsp; View FIR</a>
+
+           </li>
+          <li class="nav-item"><a class="nav-link" href="/checkCrime">
+            <i class="fa-solid fa-list  fa-lg" ></i></i>&nbsp; Check Crime</a>
+
+           </li>
+           
+
+           <li class="nav-item"><a class="nav-link" href="/">
+            <i class="fa-solid fa-arrow-right-from-bracket fa-fade fa-lg"></i>&nbsp; Logout</a>
+
+           </li>
+
+      </ul>
+      <button class="sidebar-toggler" type="button" data-coreui-toggle="unfoldable"></button>
+    </div>
+    <div class="wrapper d-flex flex-column min-vh-100 bg-light">
+      <header class="header header-sticky mb-4 header_background">
+        <div class="container-fluid">
+          <button class="header-toggler px-md-0 me-md-3" style="color:red" type="button" onclick="coreui.Sidebar.getInstance(document.querySelector('#sidebar')).toggle()">
+            
+              <div style="color:rgb(252, 252, 252)" class="icon icon-lg">
+			  <i class="fa-solid fa-bars"></i>
+			  </div>
+	
+           
+          </button><a class="header-brand d-md-none" href="#">
+            <svg width="118" height="46" alt="CoreUI Logo">
+              <use xlink:href="assets/brand/coreui.svg#full"></use>
+            </svg></a>
+          <ul class="header-nav d-none d-md-flex ">
+            <li class="nav-item"><a class="nav-link dash">E-Crime Identification Using Face Matching App </a></li>
+           
+          </ul>
+          <ul class="header-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#">
+                <svg class="icon icon-lg">
+                  <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-bell"></use>
+                </svg></a></li>
+            <li class="nav-item"><a class="nav-link" href="#">
+                <svg class="icon icon-lg">
+                  <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-list-rich"></use>
+                </svg></a></li>
+            <li class="nav-item"><a class="nav-link" href="#">
+                <svg class="icon icon-lg">
+                  <use xlink:href="vendors/@coreui/icons/svg/free.svg#cil-envelope-open"></use>
+                </svg></a></li>
+          </ul>
+          
+        </div>
+        
+        
+      </header>
+      <div class="body flex-grow-1 px-3">
+        <div class="container-lg">
+          <div class="row">
+            <div class="col-sm-6 col-lg-12 p-2">
+            
+
+           

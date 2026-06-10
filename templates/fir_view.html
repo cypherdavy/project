@@ -1,0 +1,77 @@
+{% include 'admin_header.html' %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {%load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'bootstrap5/css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'fontawesome/css/all.css' %}">
+    <script href="../static/bootstrap5/js/bootstrap.bundle.js"></script>
+</head>
+
+<div class="card mb-12">
+    <strong>
+        <div class="card-header">FIR Details</div>
+    </strong>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12">
+                {% for msg in messages %}
+                <div class="alert alert-success mt-2">
+                    {{msg}}
+                </div>
+                {% endfor %}
+                <table class="table table-stripted table-hover">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Photo</th>
+                            <th>FIR Number</th>
+                            <th>Name</th>
+                            <th>Gender</th>
+                            <th>DOB</th>
+                            <th>Address</th>
+                            <th>Contact Number</th>
+                            <th>FIR Date</th>
+                            <th>FIR Details</th>
+                            <th>FIR Act</th>
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ob in data %}
+                        <tr>
+                            <td>{{ob.id}}</td>
+                            <td>
+                                <img src="../media/{{ob.img}}" width="100px" alt="">
+                            </td>
+                            <td>{{ob.fno}}</td>
+                            <td>{{ob.name}}</td>
+                            <td>{{ob.gender}}</td>
+                            <td>{{ob.dob}}</td>
+                            <td>{{ob.addr}}</td>
+                            <td>{{ob.cno}}</td>
+                            <td>{{ob.dof}}</td>
+                            <td>{{ob.details}}</td>
+                            <td>{{ob.act}}</td>
+                            <td>
+                                <a href="/firDelete/{{ob.id}}" style="color:red">
+                                    <i class="fa-regular fa-trash-can"></i>
+
+                                </a>
+                            </td>
+                           
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+{% include 'footer.html' %}
